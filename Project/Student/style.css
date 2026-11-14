@@ -1,16 +1,11 @@
 @font-face {
     font-family: 'static';
-    src: url('Font/ForProject/stasmic_.ttf');
+    src: url('../../Font/ForProject/stasmic_.ttf');
 }
 
 @font-face {
     font-family: 'bebas';
     src: url('font/ForProject/BebasNeue-Regular.ttf');
-}
-
-@font-face {
-    font-family: 'computerist';
-    src: url('Font/ForProject/Computerist.ttf');
 }
 
 :root {
