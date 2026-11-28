@@ -181,6 +181,7 @@ section {
 
 .gridBox {
     display: grid;
+    gap: 1rem;
 }
 
 .gridBox img {
