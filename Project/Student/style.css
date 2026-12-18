@@ -12,7 +12,7 @@
     --noir: rgb(21, 21, 21);
     --text: rgb(238, 238, 238);
     --InviText: rgba(125, 125, 125, 0.7);
-    --perso-blue: #009dff;
+    --perso-blue: rgb(0, 157, 255);
 }
 
 html {
