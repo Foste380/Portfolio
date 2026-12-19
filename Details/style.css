@@ -131,7 +131,7 @@ section {
     height: 1.3rem;
 }
 
-.Overview {
+#Overview {
     display: grid;
     grid-template-columns: 3fr 2fr;
     gap: 3rem;
@@ -140,7 +140,7 @@ section {
     padding-bottom: 7rem;
 }
 
-.Overview video,
+#Overview video,
 .trailerunder {
     object-fit: cover;
     border-radius: 25px 10px;
@@ -157,7 +157,7 @@ section {
     z-index: -1;
 }
 
-.Overview video {
+#Overview video {
     align-items: right;
     width: 100%;
     max-width: 55rem;

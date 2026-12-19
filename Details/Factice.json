@@ -1,0 +1,38 @@
+{
+    "Place": 3,
+    "Nom": "ROOFTOP RIDERS",
+    "PostSelection": {
+        "Nom": "HEIR FAMILIER",
+        "Id": "JDP_HF"
+    },
+    "Section": [
+        {
+            "Nom": "Overview",
+            "Content": {
+                "Trailer": "https://github.com/Foste380/Portfolio/releases/download/V0.1-fr-i/General.trailer.mp4",
+                "Logo": "Capture d'écran 2026-11-03 151310.png",
+                "Description": "Ridez un hoverboard à réacteur à pleine vitesse dans une ville transformée en skatepark géant. Utilisez la capacité magnétique de votre hoverboard avec les murs pour passer au-dessus du vide !",
+                "Genre": "Platformer 2.5D",
+                "Tags": "Hoverboard, Vitesse",
+                "Cible": "Mid-core gamer",
+                "Moteur": "https://desenvolvedorunity.com.br/wp-content/uploads/2025/03/unity6.webp ",
+                "Pegi": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/PEGI_7.svg/500px-PEGI_7.svg.png"
+            }
+        },
+        {
+            "Nom": "Context",
+            "Content": {
+                "Description": "<p>En fin de 1ère année à ISART, nous avons notre premier PFA (Projet de Fin d'Année). Les contraintes sont simples mais très challengantes :</p><p> · Faire un jeu en 2.5D (en 2D mais qui exploite la profondeur)<br> · Thème libre<br> · Équipe composée de 6 Game Designers, 2 Game Programmeurs, 2 Music et 2 Sound Designers<br> · 40 jours (11 mars début => 22 mai rendu de la Gold).</p><p>Notre idée : incarner une rideuse en hoverboard et traverser des niveaux basés sur l'inertie et la vitesse. L'utilisation de l'arrière-plan se fait par le biais des murs jaunes sur lesquels notre hoverboard peut s'aimanter.</p>",
+                "Challenge": "<p>Ce projet nous a appris à nous coordonner au sein d'un plus grand groupe, mais également avec des personnes qui travaillent dans d'autres domaines. Cela a donc grandement développé notre communication.</p><p>Côté GD, notre principale difficulté a été le genre imposé, car nous sommes rapidement partis sur l'idée de jouer quelqu'un sur un hoverboard qui peut s'accrocher aux murs, mais nous avons beaucoup itéré et fait beaucoup de tests pour avoir les contrôles et la physique les plus satisfaisants et faciles à prendre en main possible.</p>",
+                "Illustration": "Ref_1080p.png"
+            }
+        },
+        {
+            "Nom": "Analyse",
+            "Content": {
+                "Illustration": "Ref_1080p.png",
+                "Description": "<p>La principale tâche individuelle que nous avions était de créer un niveau (par GD). Chacun doit avoir sa propre USP et une difficulté cohérente par rapport à sa place dans le jeu.</p><p>Celui que j'ai créé est le 2ème niveau, celui des échafaudages, dont les pièges se font sans le sol, uniquement sur les murs.<br>Mon objectif a été de me concentrer sur les différents challenges qu'offre cette mécanique :</p><p>· la précision de la trajectoire<br>· la prise de vitesse par l'inertie<br>· les sauts de précision depuis le mur</p><p>L'idée est d'apprendre dès le début au joueur à maîtriser tous les aspects de cette mécanique.</p><p>Ici, mon principal axe d'amélioration est de réduire la difficulté de certains passages, trop durs pour un niveau 2.</p>"
+            }
+        }
+    ]
+}

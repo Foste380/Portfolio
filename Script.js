@@ -25,14 +25,15 @@ fetch('https://gist.githubusercontent.com/Foste380/720adaabc2d1754840039bd6059ab
             }
 
             const NewContent = `<img class="Entreprise-Logo" src="${ProjContent.Entreprise}">
-                        <img class="Project-Illstration" src="${ProjContent.Illustration}">
-                        <div class="Project-1-text">
-                            <h5>${ProjContent.Role}</h5>
-                            <h4 style="color :rgb(${ProjContent.Color}); font-family: '${ProjContent.Font}'; ${Size}">${ProjContent.Titre}</h4>
-                            <p>${ProjContent.Genre} · ${ProjContent.Moteur} · ${Membre}</p>
-                        </div>`;
+                                <img class="Project-Illstration" src="${ProjContent.Illustration}">
+                                <div class="Project-1-text">
+                                    <h5>${ProjContent.Role}</h5>
+                                    <h4 style="color :rgb(${ProjContent.Color}); font-family: '${ProjContent.Font}'; ${Size}">${ProjContent.Titre}</h4>
+                                    <p>${ProjContent.Genre} · ${ProjContent.Moteur} · ${Membre}</p>
+                                </div>`;
 
             element.innerHTML = NewContent;
+            element.href = `Details/Project.html?id=${ProjContent.Id}`
         })
 
     })
