@@ -1,3 +1,5 @@
+const Nav = document.getElementById('Section-nav-projets')
+
 const Overview = document.getElementById('Overview');
 const Context = document.getElementById('Context');
 const Annalyse = document.getElementById('Annalyse');
@@ -12,6 +14,26 @@ fetch(`https://gist.githubusercontent.com/Foste380/720adaabc2d1754840039bd6059ab
     .then(data => {
         const Name = data.Nom;
         GameName.innerHTML = Name;
+
+        const MainColor = data.Color;
+        document.documentElement.style.setProperty('--Identity', MainColor);
+
+        var NewNav = "";
+        if (data.PreSelection) {
+            NewNav += `<a href="Project.html?id=${data.PreSelection.Id}" class="flex-container" style="margin-right: 0.5rem;">
+                            <img class="flèche" src="../Image/State/flèche de gauche.png">
+                            ${data.PreSelection.Nom}
+                        </a>`
+        }
+        if (data.PostSelection) {
+            NewNav += `<a href="Project.html?id=${data.PostSelection.Id}" class="flex-container"">
+                            ${data.PostSelection.Nom}
+                            <img class="flèche" src="../Image/State/flèche de droite.png">
+                        </a>`
+        }
+        if (NewNav != "") {
+            Nav.innerHTML += NewNav;
+        }
 
         const OverData = data.Section[0].Content;
         const NewOver = `<div>
