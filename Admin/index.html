@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin — Gestion Gist</title>
+    <link rel="icon" type="image/png" href="../Image/State/Dev.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="../Image/State/Dev.png" alt="State Logo" class="brand-logo">
+            <div class="brand-text">
+                <h1>Portfolio Admin</h1>
+                <span class="badge">Gist Sync</span>
+            </div>
+        </div>
+        <div class="state-dropdown" id="state-dropdown">
+            <button type="button" id="state-current-btn" class="state-box-btn" aria-haspopup="listbox" aria-expanded="false" title="Changer l’état du portfolio">
+                <img id="state-current-logo" class="state-box-logo" src="../Image/State/Maintenance.png" alt="State">
+                <span id="state-current-text" class="state-box-text">Maintenance</span>
+            </button>
+            <div id="state-menu" class="state-menu hidden" role="listbox"></div>
+        </div>
+        <div class="topbar-actions">
+            <button id="btn-pick-dir" class="btn btn-secondary" title="Sélectionner le dossier Image/ local pour enregistrer automatiquement vos images">
+                Dossier Image/ : <span id="dir-status">Non lié</span>
+            </button>
+            <button id="btn-settings" class="btn btn-secondary">Config Gist</button>
+            <button id="btn-reload" class="btn btn-secondary" title="Recharger depuis le Gist">Recharger</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Projets</h2>
+                <button id="btn-add-project" class="btn btn-primary btn-sm">+ Nouveau</button>
+            </div>
+            <div class="sidebar-section-picker">
+                <label for="section-select">Section</label>
+                <div class="inline-row">
+                    <label class="star-toggle star-toggle-sm" title="Mettre cette section en avant (partie Over / en haut)">
+                        <input id="section-highlight" type="checkbox">
+                        <span class="star-icon" aria-hidden="true">★</span>
+                    </label>
+                    <select id="section-select"></select>
+                    <button id="btn-add-section" class="btn btn-secondary btn-sm" title="Ajouter une section">+</button>
+                </div>
+            </div>
+            <ul id="project-list" class="project-list"></ul>
+            <div class="sidebar-footer">
+                <p id="sync-status" class="muted">Prêt. Chargez votre Gist.</p>
+            </div>
+        </aside>
+
+        <!-- Main Editor -->
+        <main class="editor">
+            <div id="empty-state" class="empty-state">
+                <h2>Sélectionnez un projet</h2>
+                <p>Choisissez un projet dans la liste à gauche ou cliquez sur <strong>+ Nouveau</strong> pour en créer un sur votre Gist.</p>
+                <p class="muted">N'oubliez pas de renseigner votre <strong>Token GitHub (scope: gist)</strong> dans <em>Config Gist</em> pour pouvoir enregistrer vos modifications.</p>
+            </div>
+
+            <form id="editor-form" class="editor-form hidden" autocomplete="off">
+                <div class="editor-header">
+                    <div>
+                        <div class="editor-title-row">
+                            <input id="editor-title-input" type="text" class="editor-title-input" placeholder="Nom du projet..." title="Nom principal du projet (synchronisé partout)">
+                            <label class="star-toggle" title="À l’affiche (max 3 par section)">
+                                <input id="idx-Featured" type="checkbox">
+                                <span class="star-icon" aria-hidden="true">★</span>
+                            </label>
+                        </div>
+                        <p id="editor-subtitle" class="muted">ID : —</p>
+                    </div>
+                    <div class="editor-actions">
+                        <button type="button" id="btn-delete-project" class="btn btn-danger">Supprimer</button>
+                        <button type="button" id="btn-preview-json" class="btn btn-secondary">{ } JSON</button>
+                        <button type="submit" id="btn-save-project" class="btn btn-primary">Enregistrer sur le Gist</button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button type="button" class="tab active" data-tab="tab-index">Carte (IndexContent.json)</button>
+                    <button type="button" class="tab" data-tab="tab-overview">Overview</button>
+                    <button type="button" class="tab" data-tab="tab-context">Context & Challenge</button>
+                    <button type="button" class="tab" data-tab="tab-analyse">Analyse</button>
+                </div>
+
+                <!-- Tab 1: IndexContent.json -->
+                <section id="tab-index" class="tab-panel active">
+                    <div class="grid-2">
+                        <div class="field full">
+                            <label for="idx-Id">ID du projet (nom du fichier .json) *</label>
+                            <input id="idx-Id" type="text" required placeholder="ex: 2.5_RR">
+                            <small>Sert pour l'URL <code>?id=...</code> et le fichier <code>{Id}.json</code> sur le Gist.</small>
+                        </div>
+                        <div class="field">
+                            <label for="idx-Role">Rôle</label>
+                            <input id="idx-Role" type="text" placeholder="ex: Game Designer - Level Designer">
+                        </div>
+                        <div class="field">
+                            <label for="idx-Genre">Genre</label>
+                            <input id="idx-Genre" type="text" placeholder="ex: Platformer/2.5D">
+                        </div>
+                        <div class="field">
+                            <label for="idx-Moteur">Moteur</label>
+                            <input id="idx-Moteur" type="text" placeholder="ex: Unity">
+                        </div>
+                        <div class="field">
+                            <label for="idx-Color">Couleur RGB (ex: 183,108,232)</label>
+                            <div class="inline-row">
+                                <input id="idx-Color" type="text" placeholder="183,108,232">
+                                <input id="idx-ColorPicker" type="color" value="#b76ce8" title="Choisir une couleur">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="idx-Font">Police (Font)</label>
+                            <select id="idx-Font">
+                                <option value="">Aucune (par défaut)</option>
+                                <option value="static" style="font-family: 'static';">Static</option>
+                                <option value="bebas" style="font-family: 'bebas';">Bebas Neue</option>
+                                <option value="computerist" style="font-family: 'computerist';">Computerist</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="idx-Size">Taille de police (Size en px, optionnel)</label>
+                            <input id="idx-Size" type="number" min="1" placeholder="ex: 35">
+                        </div>
+                        <div class="field">
+                            <label for="idx-Etudiant">Nombre d'étudiants / membres</label>
+                            <input id="idx-Etudiant" type="number" min="1" placeholder="ex: 10">
+                        </div>
+                        <div class="field">
+                            <label for="idx-Corp">Corps / spécialité (optionnel, ex: GD)</label>
+                            <input id="idx-Corp" type="text" placeholder="ex: GD (laisser vide = Etudiants)">
+                        </div>
+                    </div>
+
+                    <div class="grid-2 mt">
+                        <div class="field">
+                            <label for="idx-Illustration">Illustration principale (chemin depuis la racine)</label>
+                            <div class="image-picker-row">
+                                <input id="idx-Illustration" type="text" placeholder="Image/Project/Main_Il_RR.png">
+                                <label class="btn btn-secondary btn-sm file-btn">
+                                    📤 Choisir
+                                    <input type="file" accept="image/*" data-target="idx-Illustration" data-subfolder="Project" data-prefix="Image/Project/">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="idx-Entreprise">Logo entreprise / école (chemin depuis la racine)</label>
+                            <div class="image-picker-row">
+                                <input id="idx-Entreprise" type="text" placeholder="Image/ISART_logo_square.png">
+                                <label class="btn btn-secondary btn-sm file-btn">
+                                    📤 Choisir
+                                    <input type="file" accept="image/*" data-target="idx-Entreprise" data-subfolder="" data-prefix="Image/">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 3: Overview -->
+                <section id="tab-overview" class="tab-panel">
+                    <div class="grid-2">
+                        <div class="field full">
+                            <label for="ov-Trailer">URL du Trailer (vidéo)</label>
+                            <input id="ov-Trailer" type="url" placeholder="https://github.com/.../trailer.mp4">
+                        </div>
+                        <div class="field full">
+                            <label for="ov-Logo">Logo du jeu (fichier dans Image/Project/Logo/)</label>
+                            <div class="image-picker-row">
+                                <input id="ov-Logo" type="text" placeholder="mon_logo.png">
+                                <label class="btn btn-secondary btn-sm file-btn">
+                                    📤 Choisir
+                                    <input type="file" accept="image/*" data-target="ov-Logo" data-subfolder="Project/Logo" data-prefix="">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label for="ov-Description">Description Overview</label>
+                            <textarea id="ov-Description" rows="4" placeholder="Résumé accrocheur du jeu..."></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="ov-Genre">Genre</label>
+                            <input id="ov-Genre" type="text" placeholder="ex: Platformer 2.5D">
+                        </div>
+                        <div class="field">
+                            <label for="ov-Tags">Tags</label>
+                            <input id="ov-Tags" type="text" placeholder="ex: Hoverboard, Vitesse">
+                        </div>
+                        <div class="field">
+                            <label for="ov-Cible">Cible</label>
+                            <input id="ov-Cible" type="text" placeholder="ex: Mid-core gamer">
+                        </div>
+                        <div class="field">
+                            <label for="ov-Moteur">Logo Moteur (URL)</label>
+                            <input id="ov-Moteur" type="url" placeholder="https://.../unity.webp">
+                        </div>
+                        <div class="field">
+                            <label for="ov-Pegi">Logo PEGI (URL)</label>
+                            <input id="ov-Pegi" type="url" placeholder="https://.../PEGI_7.svg.png">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 4: Context -->
+                <section id="tab-context" class="tab-panel">
+                    <input id="ctx-Illustration" type="hidden">
+                    <div class="field">
+                        <label for="ctx-Description">Description</label>
+                        <div id="ctx-Description-builder" class="bb-container"></div>
+                        <textarea id="ctx-Description" rows="7" class="hidden"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="ctx-Challenge">Challenge (texte & illustration intégrée)</label>
+                        <div id="ctx-Challenge-builder" class="bb-container"></div>
+                        <textarea id="ctx-Challenge" rows="7" class="hidden"></textarea>
+                    </div>
+                </section>
+
+                <!-- Tab 5: Analyse -->
+                <section id="tab-analyse" class="tab-panel">
+                    <input id="ana-Illustration" type="hidden">
+                    <div class="field">
+                        <label for="ana-Description">Description (illustration & texte intégrés)</label>
+                        <div id="ana-Description-builder" class="bb-container"></div>
+                        <textarea id="ana-Description" rows="10" class="hidden"></textarea>
+                    </div>
+                </section>
+            </form>
+        </main>
+    </div>
+
+    <!-- Modal: Config Gist -->
+    <div id="modal-settings" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Configuration GitHub Gist</h3>
+                <button class="btn-icon" data-close="modal-settings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label for="cfg-gist-id">ID du Gist</label>
+                    <input id="cfg-gist-id" type="text" placeholder="720adaabc2d1754840039bd6059abdfc">
+                </div>
+                <div class="field">
+                    <label for="cfg-token">Token GitHub (Personal Access Token avec droit <code>gist</code>)</label>
+                    <input id="cfg-token" type="password" placeholder="ghp_... ou github_pat_...">
+                    <small>Stocké uniquement dans le <code>localStorage</code> de votre navigateur. Requis pour créer, modifier ou supprimer des fichiers sur le Gist.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close="modal-settings">Annuler</button>
+                <button id="btn-save-settings" class="btn btn-primary">Enregistrer & Charger</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Preview JSON -->
+    <div id="modal-json" class="modal hidden">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h3>Aperçu JSON</h3>
+                <button class="btn-icon" data-close="modal-json">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2">
+                    <div>
+                        <h4>Entrée IndexContent.json</h4>
+                        <pre id="preview-index-json" class="json-pre"></pre>
+                    </div>
+                    <div>
+                        <h4 id="preview-detail-title">Détails.json</h4>
+                        <pre id="preview-detail-json" class="json-pre"></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-close="modal-json">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="builder.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
