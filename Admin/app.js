@@ -12,7 +12,8 @@
         currentProjectIdx: null,
         originalId: null,
         isNew: false,
-        imageDirHandle: null
+        imageDirHandle: null,
+        gistSynced: false
     };
 
     const $ = (id) => document.getElementById(id);
@@ -21,6 +22,7 @@
     const elSectionSelect = $('section-select');
     const elProjectList = $('project-list');
     const elSyncStatus = $('sync-status');
+    const elSyncBadge = $('gist-sync-badge');
     const elEmptyState = $('empty-state');
     const elForm = $('editor-form');
     const elEditorTitleInput = $('editor-title-input');
@@ -287,6 +289,32 @@
         elSyncStatus.textContent = text;
     }
 
+    function updateSyncBadge() {
+        if (!elSyncBadge) return;
+        const hasToken = Boolean(state.token && state.token.trim());
+        const isSynced = Boolean(state.gistSynced);
+
+        elSyncBadge.classList.remove('badge-ok', 'badge-partial', 'badge-none');
+
+        if (hasToken && isSynced) {
+            elSyncBadge.classList.add('badge-ok');
+            elSyncBadge.textContent = 'Gist Sync';
+            elSyncBadge.title = 'Token GitHub configuré et Gist synchronisé.';
+        } else if (isSynced && !hasToken) {
+            elSyncBadge.classList.add('badge-partial');
+            elSyncBadge.textContent = 'Sync OK · Token manquant';
+            elSyncBadge.title = 'Gist synchronisé en lecture seule, mais le token GitHub n’est pas configuré.';
+        } else if (!isSynced && hasToken) {
+            elSyncBadge.classList.add('badge-partial');
+            elSyncBadge.textContent = 'Token OK · Non sync';
+            elSyncBadge.title = 'Token GitHub configuré, mais le Gist n’est pas synchronisé.';
+        } else {
+            elSyncBadge.classList.add('badge-none');
+            elSyncBadge.textContent = 'Non config · Non sync';
+            elSyncBadge.title = 'Aucun Gist synchronisé et token GitHub non configuré.';
+        }
+    }
+
     // Color helpers
     function normalizeFontName(raw) {
         const clean = String(raw || '').replace(/['"]/g, '').trim().toLowerCase();
@@ -347,13 +375,17 @@
             }
 
             state.currentSectionIdx = Math.min(state.currentSectionIdx, state.indexData.sections.length - 1);
+            state.gistSynced = true;
             renderStateSelector();
             renderSections();
             renderProjectList();
+            updateSyncBadge();
             setStatus(`Synchronisé (${Object.keys(state.gistFiles).length} fichiers sur le Gist)`);
             toast('Gist chargé avec succès.', 'success');
         } catch (err) {
             console.error(err);
+            state.gistSynced = false;
+            updateSyncBadge();
             setStatus('Erreur de chargement.');
             toast(err.message, 'error');
         }
@@ -378,6 +410,8 @@
         }
         const updated = await res.json();
         state.gistFiles = updated.files || {};
+        state.gistSynced = true;
+        updateSyncBadge();
         setStatus(`Synchronisé (${Object.keys(state.gistFiles).length} fichiers sur le Gist)`);
     }
 
@@ -992,10 +1026,15 @@
     });
 
     $('btn-save-settings').addEventListener('click', () => {
-        state.gistId = $('cfg-gist-id').value.trim() || DEFAULT_GIST_ID;
+        const nextGistId = $('cfg-gist-id').value.trim() || DEFAULT_GIST_ID;
+        if (nextGistId !== state.gistId) {
+            state.gistSynced = false;
+        }
+        state.gistId = nextGistId;
         state.token = $('cfg-token').value.trim();
         localStorage.setItem(STORAGE_GIST_ID, state.gistId);
         localStorage.setItem(STORAGE_TOKEN, state.token);
+        updateSyncBadge();
         closeModal('modal-settings');
         loadGist();
     });
@@ -1129,5 +1168,6 @@
         });
     }
     renderStateSelector();
+    updateSyncBadge();
     loadGist();
 })();

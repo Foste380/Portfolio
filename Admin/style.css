@@ -95,6 +95,22 @@ body {
     border-radius: 0px 10px;
     background: var(--primary);
     color: #000;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.badge.badge-ok {
+    background: var(--primary);
+    color: #000;
+}
+
+.badge.badge-partial {
+    background: var(--warning);
+    color: #000;
+}
+
+.badge.badge-none {
+    background: var(--danger);
+    color: #fff;
 }
 
 .topbar-actions {
